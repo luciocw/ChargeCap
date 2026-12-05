@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1F3A34"/>
+      <stop offset="1" stop-color="#0E1B18"/>
+    </linearGradient>
+    <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5BE3A6"/>
+      <stop offset="1" stop-color="#22B77A"/>
+    </linearGradient>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+  <!-- corpo da bateria -->
+  <rect x="222" y="372" width="540" height="280" rx="64" fill="none" stroke="#F4F7F5" stroke-width="36"/>
+  <!-- polo -->
+  <rect x="784" y="452" width="40" height="120" rx="18" fill="#F4F7F5"/>
+  <!-- carga até 80% -->
+  <rect x="272" y="422" width="352" height="180" rx="28" fill="url(#fill)"/>
+  <!-- marca do limite -->
+  <rect x="646" y="316" width="22" height="392" rx="11" fill="#F4F7F5"/>
+  <text x="657" y="290" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#F4F7F5">80</text>
+</svg>
