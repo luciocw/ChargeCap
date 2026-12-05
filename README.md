@@ -1,6 +1,6 @@
 # ChargeCap
 
-Limitador de carga da bateria para **MacBooks Intel**, no estilo do AlDente, com uma interface pensada para qualquer pessoa.
+Limitador de carga da bateria para **MacBooks Intel**, com uma interface pensada para qualquer pessoa.
 
 Deixar o MacBook sempre em 100% na tomada desgasta a bateria mais rápido. O ChargeCap faz o Mac parar de carregar no limite que você escolher (80% por padrão) e passar a usar a energia da tomada direto.
 
