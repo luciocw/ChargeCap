@@ -1,0 +1,27 @@
+name: Release
+
+# Ao publicar uma versão em GitHub > Releases, monta o app e anexa o .zip para download.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Testar
+        run: swift test
+      - name: Montar o app (Intel + Apple Silicon)
+        run: UNIVERSAL=1 ./scripts/build-app.sh
+      - name: Compactar
+        run: |
+          NAME="$(basename dist/*.app .app)"
+          ditto -c -k --keepParent "dist/$NAME.app" "dist/$NAME-${{ github.event.release.tag_name }}.zip"
+      - name: Anexar à versão
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" dist/*.zip --clobber
