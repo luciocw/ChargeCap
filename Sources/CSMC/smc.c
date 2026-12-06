@@ -6,7 +6,7 @@
 #include <mach/mach.h>
 #include <string.h>
 
-// Protocolo do driver AppleSMC (mesmo usado por smcFanControl, AlDente e outros).
+// Protocolo do driver AppleSMC.
 #define SMC_KERNEL_INDEX 2
 #define SMC_CMD_READ_BYTES 5
 #define SMC_CMD_WRITE_BYTES 6

@@ -39,7 +39,7 @@ Cuida do seu Mac: libera espaço, remove apps por completo, mostra como o Mac es
 | --- | --- | --- |
 | macOS | 13 (Ventura) ou mais recente | 13 (Ventura) ou mais recente |
 | Limpeza, Monitor, Desinstalador e o resto | Sim | Sim |
-| Limite de carga da bateria | Sim (testado no MacBook Pro 2017) | **Beta**: funciona como o AlDente, mas ainda não foi testado num MacBook Apple Silicon |
+| Limite de carga da bateria | Sim (testado no MacBook Pro 2017) | **Beta**: ainda não testado num MacBook Apple Silicon |
 
 Em Macs sem bateria (Mac mini, iMac, Mac Studio) a tela Bateria não aparece.
 
@@ -204,4 +204,4 @@ Logo, banner, cores e tipografia ficam em [`docs/brand`](docs/brand). Para a ima
 
 ## Aviso
 
-O Brizza Care grava no controlador de energia do Mac e remove arquivos que você aprovar. Os mesmos mecanismos são usados por apps conhecidos como o AlDente e o CleanMyMac, mas use por sua conta e risco.
+O Brizza Care grava no controlador de energia do Mac e remove arquivos que você aprovar. Use por sua conta e risco e mantenha um backup do Time Machine em dia.
