@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400">
+  <rect width="1280" height="400" fill="#0F1F1C"/>
+  <circle cx="1180" cy="200" r="180" fill="none" stroke="#5ED6C4" stroke-width="5" stroke-dasharray="28 18" opacity="0.55"/>
+  <circle cx="1180" cy="200" r="120" fill="#5ED6C4" opacity="0.12"/>
+  <g transform="translate(90 116) scale(1.68)">
+    <rect width="100" height="100" rx="22.5" fill="#5ED6C4"/>
+    <path d="M50 80 C30 67 18 55 18 40 C18 30 26 22 35.5 22 C42 22 47 25.5 50 30.5 C53 25.5 58 22 64.5 22 C74 22 82 30 82 40 C82 55 70 67 50 80 Z" fill="#0F1F1C"/><path d="M54 33 L41 52 H50 L46 67 L60 46 H51 Z" fill="#FFC21A"/>
+  </g>
+  <text x="294" y="208" font-family="Inter" font-weight="800" font-size="80" letter-spacing="-2" fill="#FFFFFF">Brizza Care</text>
+  <text x="294" y="144" font-family="Inter" font-weight="700" font-size="30" letter-spacing="3" fill="#5ED6C4">FOR MAC</text>
+  <text x="294" y="260" font-family="Inter" font-weight="500" font-size="30" fill="#B9D3CE">Limpeza, saúde e bateria em um toque.</text>
+</svg>

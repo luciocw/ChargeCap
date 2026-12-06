@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/brand/banner.png" alt="Brizza Care for Mac: limpeza, saúde e bateria em um toque" width="100%"></p>
+
 # Brizza Care
 
 Cuida do seu Mac: libera espaço, remove apps por completo, mostra como o Mac está e protege a bateria. Feito para qualquer pessoa: na maior parte do tempo, basta tocar em **Escanear** e depois em **Resolver**.
@@ -164,7 +166,7 @@ Sources/
 Tests/              testes das regras
 Support/            Info.plist, plist do launchd, ícone
 scripts/            build, instalação e remoção do serviço
-docs/               checklist de testes manuais
+docs/               checklist de testes manuais e identidade visual (brand/)
 ```
 
 ### Arquivos instalados
@@ -193,6 +195,10 @@ Antes de juntar uma mudança na `main`, rode o [checklist de testes manuais](doc
 - **Bateria em Apple Silicon** ainda não foi testada num MacBook de verdade. Com o Mac desligado ou em repouso, quem manda é o próprio macOS.
 - A limpeza automática semanal só roda com o app aberto (ele fica na barra de menus).
 - Widgets e ações no app Atalhos precisam de um projeto do Xcode e ficaram para uma próxima etapa.
+
+## Identidade visual
+
+Logo, banner, cores e tipografia ficam em [`docs/brand`](docs/brand). Para a imagem aparecer ao compartilhar o link do repositório, envie `docs/brand/social-preview.png` em **GitHub › Settings › General › Social preview**.
 
 ## Aviso
 
