@@ -1,5 +1,5 @@
 #!/bin/bash
-# Compila e monta o ChargeCap.app em dist/.
+# Compila e monta o MacCare.app em dist/.
 # Uso: ./scripts/build-app.sh             (compila para o processador deste Mac)
 #      ARCH=x86_64 ./scripts/build-app.sh  (força Intel, ex.: compilando num Mac M1/M2)
 #      UNIVERSAL=1 ./scripts/build-app.sh  (um app só para Intel e Apple Silicon)
@@ -15,24 +15,24 @@ elif [[ -n "${ARCH:-}" ]]; then
 fi
 
 echo "Compilando…"
-swift build "${BUILD_ARGS[@]}" --product ChargeCap
-swift build "${BUILD_ARGS[@]}" --product chargecapd
+swift build "${BUILD_ARGS[@]}" --product MacCare
+swift build "${BUILD_ARGS[@]}" --product maccare-helper
 BIN_DIR="$(swift build "${BUILD_ARGS[@]}" --show-bin-path)"
 
-APP="dist/ChargeCap.app"
-rm -rf "$APP"
+APP="dist/MacCare.app"
+rm -rf dist
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 
-cp "$BIN_DIR/ChargeCap" "$APP/Contents/MacOS/ChargeCap"
-cp "$BIN_DIR/chargecapd" "$APP/Contents/MacOS/chargecapd"
+cp "$BIN_DIR/MacCare" "$APP/Contents/MacOS/MacCare"
+cp "$BIN_DIR/maccare-helper" "$APP/Contents/MacOS/maccare-helper"
 cp Support/Info.plist "$APP/Contents/Info.plist"
-cp Support/com.luciocw.chargecap.daemon.plist "$APP/Contents/Resources/"
+cp Support/com.luciocw.maccare.helper.plist "$APP/Contents/Resources/"
 cp scripts/install-service.sh scripts/uninstall-service.sh "$APP/Contents/Resources/"
 iconutil -c icns Support/AppIcon/AppIcon.iconset -o "$APP/Contents/Resources/AppIcon.icns"
 
-# Assinatura local (ad-hoc). Suficiente para uso no próprio Mac.
-codesign --force --sign - "$APP/Contents/MacOS/chargecapd"
-codesign --force --sign - "$APP"
+# Assinatura local (ad-hoc). O identificador é o que o serviço confere antes de aceitar o app.
+codesign --force --sign - --identifier com.luciocw.maccare.helper "$APP/Contents/MacOS/maccare-helper"
+codesign --force --sign - --identifier com.luciocw.maccare "$APP"
 
 echo "Pronto: $APP"
 echo "Arraste para a pasta Aplicativos e abra."

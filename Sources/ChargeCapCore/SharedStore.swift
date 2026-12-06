@@ -4,10 +4,10 @@ import Foundation
 /// A pasta pertence ao root, com grupo `admin` e permissão 775: o app (usuário admin)
 /// grava as configurações e o serviço (root) grava o status.
 public enum SharedPaths {
-    public static let directory = URL(fileURLWithPath: "/Library/Application Support/ChargeCap", isDirectory: true)
-    public static let daemonLabel = "com.luciocw.chargecap.daemon"
+    public static let directory = URL(fileURLWithPath: "/Library/Application Support/MacCare", isDirectory: true)
+    public static let daemonLabel = "com.luciocw.maccare.helper"
     public static let daemonPlist = URL(fileURLWithPath: "/Library/LaunchDaemons/\(daemonLabel).plist")
-    public static let daemonExecutable = URL(fileURLWithPath: "/Library/PrivilegedHelperTools/chargecapd")
+    public static let daemonExecutable = URL(fileURLWithPath: "/Library/PrivilegedHelperTools/maccare-helper")
 }
 
 public struct SharedStore: Sendable {

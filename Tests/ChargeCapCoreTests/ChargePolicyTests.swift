@@ -332,3 +332,14 @@ final class ChargePolicyTests: XCTestCase {
         XCTAssertEqual(try store.loadStatus(), status)
     }
 }
+
+final class ChargeInhibitPolicyTests: XCTestCase {
+    func testInhibitsAtCeilingWithHysteresis() {
+        XCTAssertFalse(ChargeInhibitPolicy.shouldInhibit(percent: 70, ceiling: 80, currentlyInhibited: false))
+        XCTAssertTrue(ChargeInhibitPolicy.shouldInhibit(percent: 80, ceiling: 80, currentlyInhibited: false))
+        // Já bloqueada: segue bloqueada até cair 2 pontos abaixo do teto.
+        XCTAssertTrue(ChargeInhibitPolicy.shouldInhibit(percent: 79, ceiling: 80, currentlyInhibited: true))
+        XCTAssertFalse(ChargeInhibitPolicy.shouldInhibit(percent: 78, ceiling: 80, currentlyInhibited: true))
+        XCTAssertFalse(ChargeInhibitPolicy.shouldInhibit(percent: 100, ceiling: 100, currentlyInhibited: true), "100% nunca bloqueia")
+    }
+}
