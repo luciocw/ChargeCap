@@ -80,7 +80,7 @@ Depois é só abrir o app normalmente.
 
 ```bash
 xcode-select --install          # ferramentas da Apple, uma vez só
-git clone https://github.com/luciocw/ChargeCap.git brizza-care
+git clone https://github.com/luciocw/brizza-care.git
 cd brizza-care
 ./scripts/build-app.sh           # cria dist/Brizza Care.app
 ```
