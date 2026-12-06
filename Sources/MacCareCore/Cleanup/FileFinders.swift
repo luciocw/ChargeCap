@@ -11,15 +11,32 @@ public enum FileFinders {
     public static let largeFileThreshold: Int64 = 200_000_000
     public static let duplicateMinimumSize: Int64 = 1_000_000
 
-    /// Agrupa candidatos a duplicado: só tamanhos que se repetem, e depois pela impressão digital.
-    /// - Parameter fingerprint: devolve um resumo do conteúdo (ex.: SHA-256) ou nil se não deu para ler.
+    /// Agrupa candidatos a duplicado: só tamanhos que se repetem, depois o começo do arquivo
+    /// (rápido) e só então o conteúdo inteiro. Assim arquivos grandes não são lidos à toa.
+    /// - Parameters:
+    ///   - quickFingerprint: resumo barato (ex.: os primeiros 64 KB). Opcional.
+    ///   - fingerprint: resumo do conteúdo inteiro (ex.: SHA-256), ou nil se não deu para ler.
     public static func duplicateGroups(
         _ files: [FileEntry],
+        quickFingerprint: ((URL) -> String?)? = nil,
         fingerprint: (URL) -> String?
     ) -> [[FileEntry]] {
         let bySize = Dictionary(grouping: files.filter { $0.size >= duplicateMinimumSize && !$0.isDirectory }, by: \.size)
-        var groups: [[FileEntry]] = []
+        var candidates: [[FileEntry]] = []
         for (_, sameSize) in bySize where sameSize.count > 1 {
+            guard let quickFingerprint else {
+                candidates.append(sameSize)
+                continue
+            }
+            var byStart: [String: [FileEntry]] = [:]
+            for file in sameSize {
+                guard let key = quickFingerprint(file.url) else { continue }
+                byStart[key, default: []].append(file)
+            }
+            candidates += byStart.values.filter { $0.count > 1 }
+        }
+        var groups: [[FileEntry]] = []
+        for sameSize in candidates {
             var byPrint: [String: [FileEntry]] = [:]
             for file in sameSize {
                 guard let key = fingerprint(file.url) else { continue }

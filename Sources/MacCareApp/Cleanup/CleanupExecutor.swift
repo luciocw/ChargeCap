@@ -18,15 +18,20 @@ enum CleanupExecutor {
     }
 
     static func remove(_ requests: [Request]) async -> Outcome {
-        // Primeiro tenta como usuário (vale para tudo da pasta pessoal e para apps arrastados
-        // para Aplicativos). O que o usuário não pode remover vai para o serviço.
+        let home = FileManager.default.homeDirectoryForCurrentUser.path + "/"
+        // Tenta como usuário o que é da pasta pessoal e o que vai para a Lixeira (ex.: apps
+        // arrastados para Aplicativos). Itens do sistema a apagar de vez vão direto ao serviço,
+        // para não ficarem pela metade por falta de permissão.
+        let direct = requests.filter { $0.url.path.hasPrefix(home) || $0.removal == .trash }
+        let viaHelper = requests.filter { !$0.url.path.hasPrefix(home) && $0.removal == .delete }
+
         var outcome = await Task.detached(priority: .userInitiated) {
-            removeUserItems(requests)
+            removeUserItems(direct)
         }.value
         let failedSet = Set(outcome.failed)
-        let home = FileManager.default.homeDirectoryForCurrentUser.path + "/"
-        let systemRequests = requests.filter { failedSet.contains($0.url) && !$0.url.path.hasPrefix(home) }
-        outcome.failed.removeAll { url in systemRequests.contains { $0.url == url } }
+        let retry = direct.filter { failedSet.contains($0.url) && !$0.url.path.hasPrefix(home) }
+        outcome.failed.removeAll { url in retry.contains { $0.url == url } }
+        let systemRequests = viaHelper + retry
 
         if !systemRequests.isEmpty {
             for removal in [RemovalMethod.delete, .trash] {

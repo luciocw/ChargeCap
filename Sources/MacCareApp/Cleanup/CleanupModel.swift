@@ -42,7 +42,12 @@ final class CleanupModel: ObservableObject {
     func scan() async {
         guard phase != .scanning, phase != .cleaning else { return }
         phase = .scanning
-        let running = Set(NSWorkspace.shared.runningApplications.compactMap(\.bundleIdentifier))
+        // Caches de apps abertos ficam de fora: apagar com o app rodando pode atrapalhar o app.
+        let apps = NSWorkspace.shared.runningApplications
+        let running = CleanupScanner.protectedNames(
+            runningBundleIDs: apps.compactMap(\.bundleIdentifier),
+            runningAppNames: apps.compactMap(\.localizedName)
+        )
         let result = await Task.detached(priority: .userInitiated) {
             CleanupScanner().scan(protectedNames: running)
         }.value
@@ -97,7 +102,7 @@ final class CleanupModel: ObservableObject {
         let result = await Task.detached(priority: .utility) { () -> ([FileEntry], [[FileEntry]]) in
             let files = FileFinders.walk(home: home)
             let large = files.filter { $0.size >= FileFinders.largeFileThreshold }.sorted { $0.size > $1.size }
-            let duplicates = FileFinders.duplicateGroups(files, fingerprint: Self.fingerprint)
+            let duplicates = FileFinders.duplicateGroups(files, quickFingerprint: Self.quickFingerprint, fingerprint: Self.fingerprint)
             return (Array(large.prefix(200)), duplicates)
         }.value
         largeFiles = result.0
@@ -135,6 +140,14 @@ final class CleanupModel: ObservableObject {
             .map { $0.filter { !removed.contains($0.url) } }
             .filter { $0.count > 1 }
         selectedFiles.subtract(removed)
+    }
+
+    /// SHA-256 só dos primeiros 64 KB: separa rápido arquivos que não têm como ser iguais.
+    nonisolated static func quickFingerprint(_ url: URL) -> String? {
+        guard let handle = try? FileHandle(forReadingFrom: url) else { return nil }
+        defer { try? handle.close() }
+        guard let data = try? handle.read(upToCount: 64 * 1024) else { return nil }
+        return SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
     }
 
     /// SHA-256 do arquivo lido em partes (não carrega tudo na memória).

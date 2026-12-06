@@ -46,6 +46,8 @@ final class AppState: ObservableObject {
     @Published var showsOnboarding: Bool
     /// O serviço instalado é de uma versão anterior do app e precisa ser atualizado.
     @Published private(set) var helperNeedsUpdate = false
+    /// O serviço está instalado mas não respondeu.
+    @Published private(set) var helperNotResponding = false
 
     let hasBattery = SystemInfo.hasInternalBattery
     let notifier = Notifier()
@@ -97,6 +99,7 @@ final class AppState: ObservableObject {
             return
         }
         let version = await HelperClient.protocolVersion()
+        helperNotResponding = version == nil
         helperNeedsUpdate = version != AppIdentity.helperProtocolVersion
     }
 

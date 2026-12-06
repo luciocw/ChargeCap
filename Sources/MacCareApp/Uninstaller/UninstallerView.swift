@@ -67,7 +67,7 @@ private struct UninstallerContent: View {
                                         .frame(width: 28, height: 28)
                                     Text(app.name).font(.system(size: 13, weight: .medium)).lineLimit(1)
                                     Spacer()
-                                    Text(Formatting.bytes(app.size))
+                                    Text(app.size > 0 ? Formatting.bytes(app.size) : "…")
                                         .font(.system(size: 11))
                                         .foregroundStyle(Theme.secondaryText)
                                         .monospacedDigit()

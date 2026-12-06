@@ -18,9 +18,10 @@ final class SecurityModel: ObservableObject {
         async let gatekeeper = Shell.run(["/usr/sbin/spctl", "--status"])
         async let sip = Shell.run(["/usr/bin/csrutil", "status"])
         async let backup = Shell.run(["/usr/bin/tmutil", "latestbackup"])
+        async let destination = Shell.run(["/usr/bin/tmutil", "destinationinfo"])
 
         let xprotectVersion = Self.xprotectVersion()
-        let results = await (fileVault, firewall, gatekeeper, sip, backup)
+        let results = await (fileVault, firewall, gatekeeper, sip, backup, destination)
         let now = Date()
         checks = [
             SecurityParsers.fileVault(results.0.text),
@@ -28,7 +29,11 @@ final class SecurityModel: ObservableObject {
             SecurityParsers.gatekeeper(results.2.text),
             SecurityParsers.systemIntegrity(results.3.text),
             SecurityParsers.xprotect(version: xprotectVersion),
-            SecurityParsers.timeMachine(latestBackupOutput: results.4.succeeded ? results.4.text : nil, now: now)
+            SecurityParsers.timeMachine(
+                latestBackupOutput: results.4.succeeded ? results.4.text : nil,
+                destinationOutput: results.5.text,
+                now: now
+            )
         ]
         lastCheck = now
         isChecking = false
