@@ -45,11 +45,34 @@ Em Macs sem bateria (Mac mini, iMac, Mac Studio) a tela Bateria não aparece.
 
 1. Abra a página **[Releases](../../releases)** deste repositório e baixe o arquivo `MacCare-….zip` da versão mais recente.
 2. Dê dois cliques no `.zip`. Arraste o **MacCare** para a pasta **Aplicativos**.
-3. Abra o MacCare. Na primeira vez o macOS mostra **"Não foi possível verificar o desenvolvedor"**, porque o app ainda não é assinado por uma conta de desenvolvedor da Apple. Para liberar:
-   1. Clique em **OK** (ou **Concluído**).
-   2. Abra **Ajustes do Sistema › Privacidade e Segurança**.
-   3. Role até o aviso sobre o MacCare e clique em **Abrir Mesmo Assim**. Confirme com a sua senha.
-   4. Isso só é preciso uma vez.
+3. Abra o MacCare. Siga [Liberar o app no macOS](#liberar-o-app-no-macos) abaixo (só na primeira vez).
+
+### Liberar o app no macOS
+
+Na primeira abertura o macOS mostra um aviso como **"O MacCare não pode ser aberto porque a Apple não pôde verificar a presença de software malicioso"** (ou **"…não foi possível verificar o desenvolvedor"**). É esperado: o app ainda não é assinado por uma conta de desenvolvedor da Apple. Libere de um dos jeitos abaixo; só é preciso uma vez.
+
+**Jeito 1: pelos Ajustes do Sistema**
+
+1. Clique em **OK** no aviso.
+2. Abra **Ajustes do Sistema › Privacidade e Segurança** e role até o fim.
+3. Ao lado de *"O MacCare foi bloqueado…"*, clique em **Abrir Mesmo Assim** e digite sua senha.
+4. Abra o MacCare de novo e, se aparecer outro aviso, clique em **Abrir**.
+
+**Jeito 2: pelo Finder**
+
+Em **Aplicativos**, clique no MacCare com o botão direito (ou Control + clique), escolha **Abrir** e confirme **Abrir** no aviso. Nas versões mais novas do macOS esse atalho pode não aparecer; aí use o jeito 1 ou o 3.
+
+**Jeito 3: pelo Terminal**
+
+Tira a marca de "baixado da internet" que o navegador coloca no app:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/MacCare.app
+```
+
+Depois é só abrir o app normalmente.
+
+> Quem compila o app no próprio Mac (opção 2) não vê esse aviso.
 
 ### Opção 2: compilar no próprio Mac
 
