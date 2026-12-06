@@ -1,11 +1,11 @@
 #!/bin/bash
-# Remove o serviço do ChargeCap e devolve o Mac ao comportamento de fábrica (carga até 100%).
+# Remove o serviço do MacCare e devolve a carga ao padrão de fábrica (até 100%).
 set -euo pipefail
 
-LABEL="com.luciocw.chargecap.daemon"
-DAEMON_PATH="/Library/PrivilegedHelperTools/chargecapd"
+LABEL="com.luciocw.maccare.helper"
+HELPER_PATH="/Library/PrivilegedHelperTools/maccare-helper"
 PLIST_PATH="/Library/LaunchDaemons/$LABEL.plist"
-SHARED_DIR="/Library/Application Support/ChargeCap"
+SHARED_DIR="/Library/Application Support/MacCare"
 
 if [[ $EUID -ne 0 ]]; then
     echo "Este script precisa rodar como root (use sudo)." >&2
@@ -14,12 +14,25 @@ fi
 
 launchctl bootout "system/$LABEL" 2>/dev/null || true
 
-if [[ -x "$DAEMON_PATH" ]]; then
-    "$DAEMON_PATH" --reset || true
+if [[ -x "$HELPER_PATH" ]]; then
+    "$HELPER_PATH" --reset || true
 fi
 
-rm -f "$PLIST_PATH" "$DAEMON_PATH"
-rm -rf "$SHARED_DIR"
-rm -f /var/log/chargecapd.log
+# Itens de inicialização desligados pelo app voltam ao lugar antes de apagar a pasta.
+if [[ -d "$SHARED_DIR/Desativados" ]]; then
+    for stored in "$SHARED_DIR/Desativados"/*__*.plist; do
+        [[ -e "$stored" ]] || continue
+        name="$(basename "$stored")"
+        folder="${name%%__*}"
+        file="${name#*__}"
+        if [[ "$folder" == "LaunchAgents" || "$folder" == "LaunchDaemons" ]]; then
+            mv -n "$stored" "/Library/$folder/$file" || true
+        fi
+    done
+fi
 
-echo "ChargeCap removido. O Mac volta a carregar até 100%."
+rm -f "$PLIST_PATH" "$HELPER_PATH"
+rm -rf "$SHARED_DIR"
+rm -f /var/log/maccare-helper.log
+
+echo "Serviço do MacCare removido. A bateria volta a carregar até 100%."

@@ -207,6 +207,8 @@ public struct DaemonStatus: Codable, Equatable, Sendable {
     public var calibration: CalibrationProgress?
     /// Se este Mac aceita usar a bateria com o cabo ligado.
     public var forcedDischargeSupport: ForcedDischargeSupport?
+    /// Como este Mac controla a carga. Nil em status de versões antigas.
+    public var controlKind: ChargeControlKind?
     public var lastError: String?
 
     public init(
@@ -218,6 +220,7 @@ public struct DaemonStatus: Codable, Equatable, Sendable {
         topUpOutcome: TopUpOutcome? = nil,
         calibration: CalibrationProgress? = nil,
         forcedDischargeSupport: ForcedDischargeSupport? = nil,
+        controlKind: ChargeControlKind? = nil,
         lastError: String?
     ) {
         self.updatedAt = updatedAt
@@ -228,6 +231,7 @@ public struct DaemonStatus: Codable, Equatable, Sendable {
         self.topUpOutcome = topUpOutcome
         self.calibration = calibration
         self.forcedDischargeSupport = forcedDischargeSupport
+        self.controlKind = controlKind
         self.lastError = lastError
     }
 }
