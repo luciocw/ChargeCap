@@ -66,7 +66,7 @@ private struct MenuBarContent: View {
             Button {
                 Task {
                     isCleaning = true
-                    let freed = await cleanup.cleanSafeItems(title: "Liberar espaço")
+                    let freed = await cleanup.cleanSafeItems(title: "Liberar espaço", rescan: true)
                     freedMessage = freed > 0 ? "\(Formatting.bytes(freed)) liberados" : "Nada para limpar agora"
                     isCleaning = false
                 }

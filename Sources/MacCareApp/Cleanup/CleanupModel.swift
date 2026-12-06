@@ -59,8 +59,8 @@ final class CleanupModel: ObservableObject {
 
     /// Limpa só o que é seguro por padrão (usado pelo Scan inteligente e pela limpeza agendada).
     @discardableResult
-    func cleanSafeItems(title: String) async -> Int64 {
-        if groups.isEmpty { await scan() }
+    func cleanSafeItems(title: String, rescan: Bool = false) async -> Int64 {
+        if rescan || groups.isEmpty { await scan() }
         let items = CleanupSelection.safeDefaults(for: groups).items(in: groups)
         return await clean(items, title: title)
     }

@@ -53,8 +53,7 @@ final class ScheduledCare: ObservableObject {
     func checkDue(now: Date) async {
         if isAutoCleanEnabled, isDue(Key.lastAutoClean, now: now) {
             defaults.set(now, forKey: Key.lastAutoClean)
-            await cleanup.scan()
-            let freed = await cleanup.cleanSafeItems(title: "Limpeza automática")
+            let freed = await cleanup.cleanSafeItems(title: "Limpeza automática", rescan: true)
             if freed > 0 {
                 notifier.send(
                     title: "Limpeza da semana feita",
