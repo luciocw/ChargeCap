@@ -44,6 +44,8 @@ final class AppState: ObservableObject {
 
     @Published var section: Section = .scan
     @Published var showsOnboarding: Bool
+    /// O serviço instalado é de uma versão anterior do app e precisa ser atualizado.
+    @Published private(set) var helperNeedsUpdate = false
 
     let hasBattery = SystemInfo.hasInternalBattery
     let notifier = Notifier()
@@ -86,6 +88,24 @@ final class AppState: ObservableObject {
     func start() {
         battery.start()
         scheduled.start()
+        Task { await checkHelperVersion() }
+    }
+
+    func checkHelperVersion() async {
+        guard HelperClient.isInstalled else {
+            helperNeedsUpdate = false
+            return
+        }
+        let version = await HelperClient.protocolVersion()
+        helperNeedsUpdate = version != AppIdentity.helperProtocolVersion
+    }
+
+    func updateHelper() {
+        battery.installService()
+        Task {
+            try? await Task.sleep(for: .seconds(4))
+            await checkHelperVersion()
+        }
     }
 
     func finishOnboarding() {

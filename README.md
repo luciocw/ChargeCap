@@ -1,177 +1,174 @@
-# ChargeCap
+# MacCare
 
-Limitador de carga da bateria para **MacBooks Intel**, com uma interface pensada para qualquer pessoa.
+Cuida do seu Mac: libera espaço, remove apps por completo, mostra como o Mac está e protege a bateria. Feito para qualquer pessoa: na maior parte do tempo, basta tocar em **Escanear** e depois em **Resolver**.
 
-Deixar o MacBook sempre em 100% na tomada desgasta a bateria mais rápido. O ChargeCap faz o Mac parar de carregar no limite que você escolher (80% por padrão) e passar a usar a energia da tomada direto.
-
-> Feito e testado para o **MacBook Pro 2017 (Intel)**. Nos Macs com chip Apple (M1 ou mais novo) e macOS 26.4 ou mais recente, o próprio macOS já tem essa função em Ajustes > Bateria.
+> Nome provisório. O MacCare nasceu do **ChargeCap**, o limitador de carga da bateria, que agora é o módulo **Bateria** do app.
 
 ## O que ele faz
 
-| Função | Onde fica |
+| Tela | O que resolve |
 | --- | --- |
-| Limite de carga em 80%, 90% ou 100% | Tela principal |
-| Carregar até 100% uma vez, válido até o dia seguinte (antes de uma viagem, por exemplo) | Tela principal |
-| Saúde da bateria, ciclos usados (ex.: "412 de 1.000") e temperatura | Tela principal |
-| Ícone na barra de menus com a carga e uma marca no limite | Barra de menus |
-| Notificações: carga completa, saúde abaixo de 80%, bateria quente, proteção parada, etapas da calibração | Automático |
-| Limite personalizado (50% a 100%) | Mais opções |
-| Modo repouso: depois de atingir o limite, só recarrega abaixo de um valor | Mais opções |
-| Calibração guiada da bateria, com lembrete mensal | Mais opções |
-| Pausar a proteção, abrir ao iniciar o Mac, desinstalar | Mais opções |
+| **Scan inteligente** | Confere limpeza, segurança e saúde de uma vez. O botão **Resolver** aplica só o que é seguro. |
+| **Limpeza** | Arquivos temporários de apps, registros antigos, sobras do Xcode, cache do npm, anexos do Mail, downloads antigos e Lixeira. Também acha **arquivos grandes** e **arquivos repetidos**. |
+| **Mapa do disco** | Mostra, pasta por pasta, o que ocupa espaço na sua pasta pessoal. |
+| **Desinstalador** | Remove o app e as sobras dele (preferências, caches, dados). Acha sobras de apps que você já apagou. |
+| **Monitor** | Processador, memória, disco, rede, temperatura e ventoinha, ao vivo. |
+| **Inicialização** | Liga e desliga o que abre sozinho com o Mac. Desligar não apaga nada. |
+| **Manutenção** | Consertos com um toque: renovar a conexão com sites (DNS), refazer a busca do Spotlight, liberar cópias locais do Time Machine, liberar memória, consertar o menu "Abrir com", renovar miniaturas e verificar o disco. |
+| **Segurança** | Confere FileVault, firewall, Gatekeeper, proteção do sistema (SIP), antivírus do macOS (XProtect) e o último backup do Time Machine. |
+| **Bateria** | Limite de carga (80%, 90% ou personalizado), carga única até 100%, modo repouso, calibração guiada e saúde da bateria. Só aparece em Macs com bateria. |
+| **Histórico** | Tudo o que o app fez, com **Desfazer**. |
+| **Barra de menus** | Monitor resumido, controles da bateria e o botão **Liberar espaço agora**. |
+| **Cuidado automático** | Limpeza semanal só com itens seguros e um resumo semanal por notificação (em Ajustes, opcionais). |
 
-O limite continua valendo com o app fechado e depois de reiniciar o Mac.
+### Como o app protege você
 
-**Não faz** (de propósito): descarregar até o limite com o carregador ligado no uso do dia a dia. Nos MacBooks Intel, se a bateria estiver acima do limite, ela fica parada ali até você usar o Mac fora da tomada. A única exceção é a calibração, que pode tentar isso de forma experimental (veja abaixo).
+- **Nada é apagado sem você ver.** Cada limpeza mostra a lista antes; o que não é obviamente seguro vem desmarcado com a etiqueta **Revise**.
+- **Quase tudo vai para a Lixeira** e volta pelo **Histórico**. Só temporários e registros (que os apps recriam) são apagados de vez.
+- **Itens do sistema** removidos ficam 7 dias numa quarentena antes de sumir, e também voltam pelo Histórico.
+- **Regras fechadas:** o app só mexe nas pastas listadas nas regras de limpeza. Pastas do macOS (`/System`, `/usr`, itens `com.apple.*`) nunca são tocadas, mesmo se alguém pedir.
+- **Detalhes técnicos escondidos, não bloqueados:** cada tela tem **Mostrar detalhes** com caminhos e números técnicos. Dá para deixar sempre aberto em Ajustes.
 
 ## Requisitos
 
-- MacBook com processador Intel
-- macOS 13 (Ventura) ou mais recente. No MacBook Pro 2017, atualize para a última versão do Ventura (13.7.x) antes de compilar.
-- Ferramentas de linha de comando da Apple, para compilar (instruções abaixo)
+| | MacBook Intel | Mac Apple Silicon (M1, M2…) |
+| --- | --- | --- |
+| macOS | 13 (Ventura) ou mais recente | 13 (Ventura) ou mais recente |
+| Limpeza, Monitor, Desinstalador e o resto | Sim | Sim |
+| Limite de carga da bateria | Sim (testado no MacBook Pro 2017) | **Beta**: funciona como o AlDente, mas ainda não foi testado num MacBook Apple Silicon |
+
+Em Macs sem bateria (Mac mini, iMac, Mac Studio) a tela Bateria não aparece.
 
 ## Instalação
 
-### 1. Instalar as ferramentas da Apple (uma vez só)
+### Opção 1: baixar pronto (recomendado)
 
-Abra o **Terminal** e rode:
+1. Abra a página **[Releases](../../releases)** deste repositório e baixe o arquivo `MacCare-….zip` da versão mais recente.
+2. Dê dois cliques no `.zip`. Arraste o **MacCare** para a pasta **Aplicativos**.
+3. Abra o MacCare. Na primeira vez o macOS mostra **"Não foi possível verificar o desenvolvedor"**, porque o app ainda não é assinado por uma conta de desenvolvedor da Apple. Para liberar:
+   1. Clique em **OK** (ou **Concluído**).
+   2. Abra **Ajustes do Sistema › Privacidade e Segurança**.
+   3. Role até o aviso sobre o MacCare e clique em **Abrir Mesmo Assim**. Confirme com a sua senha.
+   4. Isso só é preciso uma vez.
 
-```bash
-xcode-select --install
-```
-
-Clique em **Instalar** na janela que aparecer e espere terminar.
-
-### 2. Baixar e compilar
-
-```bash
-git clone <endereço-deste-repositório> chargecap
-cd chargecap
-./scripts/build-app.sh
-```
-
-Se compilar **no próprio MacBook Intel**, o comando acima basta. Se compilar num Mac com chip Apple (M1/M2…) para levar ao MacBook, use:
+### Opção 2: compilar no próprio Mac
 
 ```bash
-ARCH=x86_64 ./scripts/build-app.sh
+xcode-select --install          # ferramentas da Apple, uma vez só
+git clone https://github.com/luciocw/ChargeCap.git maccare
+cd maccare
+./scripts/build-app.sh           # cria dist/MacCare.app
 ```
 
-O app fica em `dist/ChargeCap.app`.
+Para um app que funciona em Intel e Apple Silicon: `UNIVERSAL=1 ./scripts/build-app.sh`.
 
-### 3. Abrir
+## Primeiros passos
 
-1. Arraste `ChargeCap.app` para a pasta **Aplicativos**.
-2. Abra o app. Um ícone de bateria aparece na barra de menus (no alto da tela, à direita).
-3. Na primeira vez, uma janela de boas-vindas mostra onde fica o ícone. Clique em **Ativar proteção agora**; o macOS pede sua senha uma única vez.
-4. Se o macOS perguntar, permita as notificações do ChargeCap.
+Ao abrir pela primeira vez, as boas-vindas pedem duas coisas (dá para pular e fazer depois em **Ajustes**):
 
-Pronto. A partir daí o Mac para de carregar em 80%.
+1. **Acesso Total ao Disco.** Sem ele, o macOS esconde algumas pastas (como os anexos do Mail) e a limpeza fica pela metade. O botão abre o lugar certo: ligue a chave ao lado do MacCare.
+2. **Ativar o serviço do MacCare.** O macOS pede sua senha **uma única vez**. O serviço protege a bateria e faz as limpezas e consertos que mexem em pastas do sistema.
 
-### 4. Recomendado: desligar o "Carregamento otimizado"
+Depois disso:
 
-O recurso do macOS pode atrapalhar o limite. Desligue em **Ajustes do Sistema > Bateria > Saúde da Bateria (ⓘ) > Carregamento otimizado**. O app tem um atalho para abrir essa tela.
+- **Uso do dia a dia:** abra o MacCare, toque em **Escanear** e depois em **Resolver**.
+- **Sem abrir a janela:** clique no ícone do MacCare na barra de menus (no alto da tela) e toque em **Liberar espaço agora**.
+- Fechar a janela não fecha o app: ele continua na barra de menus. Para sair, use **Sair** na barra de menus.
 
-## Como usar
+### Vindo do ChargeCap 1.0?
 
-- **80%** — recomendado se o Mac fica a maior parte do tempo na tomada.
-- **90%** — equilíbrio entre autonomia e vida útil.
-- **100%** — carga completa sempre, sem proteção.
-- **Carregar até 100% agora** — carrega até o fim uma vez e depois volta ao seu limite sozinho. Se não encher em 24 horas (por exemplo, porque o Mac ficou fora da tomada), o pedido expira.
+É só abrir o MacCare e ativar o serviço. Ele migra as suas configurações de bateria, remove o serviço antigo (`chargecapd`) e continua de onde parou. A versão anterior continua disponível na branch `release/chargecap-1.0`.
 
-### Calibração
+## Bateria
 
-Com o tempo, o percentual mostrado pode ficar impreciso, principalmente com a bateria sempre parada em 80%. A calibração não melhora a saúde da bateria; ela só acerta esse número. Faça no máximo uma vez por mês (o app lembra).
+- **80%**: recomendado se o Mac fica a maior parte do tempo na tomada.
+- **90%**: equilíbrio entre autonomia e vida útil.
+- **100%**: carga completa, sem proteção.
+- **Carregar até 100% uma vez**: carrega até o fim e depois volta ao limite. O pedido vale por 24 horas.
+- **Modo repouso** e **calibração guiada** ficam em **Mais opções**.
 
-Em **Mais opções > Calibrar bateria**:
+Recomendado: desligue o **Carregamento otimizado** do macOS (Ajustes do Sistema › Bateria › Saúde da Bateria), que pode atrapalhar o limite. A tela Bateria tem um atalho.
 
-1. A bateria desce até 15%. Com **"Tentar descer sem tirar o cabo"** ligado, o app tenta fazer o Mac usar a bateria mesmo na tomada. Se em 2 minutos isso não funcionar no seu Mac, ele pede para você tirar o cabo.
-2. Ao chegar em 15%, o app avisa "Pode ligar na tomada" e carrega até 100%.
-3. Mantém 100% por 1 hora na tomada e volta sozinho ao seu limite.
-
-Uma calibração parada por mais de 3 dias é cancelada automaticamente.
-
-Frases de status:
-
-| Frase | Significa |
-| --- | --- |
-| Carregando até 80% | Na tomada, carregando até o limite |
-| Pausado em 80% | Chegou ao limite; o Mac usa a tomada sem gastar a bateria |
-| Em repouso | Modo repouso ligado; só volta a carregar abaixo do valor escolhido |
-| Carregando até 100% | Carga completa única em andamento |
-| Usando a bateria | Fora da tomada |
-| Proteção pausada | Você desligou a proteção; o Mac carrega até 100% |
-| Tire o cabo | Calibração: use o Mac fora da tomada até 15% |
-| Calibrando: descendo / carregando / quase lá | Etapas da calibração |
-| Ligue na tomada | Calibração esperando o cabo para continuar |
+Nos Macs Apple Silicon com macOS 26.4 ou mais recente, o próprio macOS também oferece limite de carga em Ajustes › Bateria. Use um ou outro, não os dois.
 
 ## Desinstalar
 
-No app: **Mais opções > Remover a proteção do Mac**. Ou pelo Terminal:
+Em **Ajustes › Remover o serviço do MacCare** e depois apague o app. Ou pelo Terminal:
 
 ```bash
 sudo ./scripts/uninstall-service.sh
 ```
 
-Isso para o serviço, devolve o Mac à carga até 100% e apaga os arquivos. Depois é só apagar o `ChargeCap.app`.
+A bateria volta a carregar até 100%, os itens de inicialização que o app desligou voltam ao lugar e os arquivos do serviço são apagados.
+
+## Distribuição: como outras pessoas baixam o app
+
+O GitHub monta o app sozinho:
+
+- **A cada pull request**, o CI compila, roda os testes e guarda o `.zip` do app em **Actions › (a execução) › Artifacts** por 14 dias, para teste.
+- **Ao publicar uma versão** em **Releases › Draft a new release** (crie uma tag como `v2.0.0` e clique em **Publish release**), o workflow `Release` monta o app universal e anexa o `.zip` à página da versão. É esse arquivo que as pessoas baixam.
+
+Para o app abrir **sem o aviso** do macOS, é preciso uma conta no **Apple Developer Program** (US$ 99 por ano), assinatura **Developer ID** e **notarização**. O build já está separado para receber isso: basta adicionar o certificado e as credenciais como *secrets* do repositório e incluir os passos `codesign` e `notarytool` no workflow de release.
 
 ## Como funciona (parte técnica)
 
 ```
-┌──────────────────────┐   settings.json   ┌───────────────────────┐   BCLM   ┌─────┐
-│ ChargeCap.app        │ ────────────────▶ │ chargecapd (root)     │ ───────▶ │ SMC │
-│ barra de menus,      │                   │ serviço do launchd,   │          └─────┘
-│ roda como usuário    │ ◀──────────────── │ ciclo a cada 5 s      │
-└──────────────────────┘    status.json    └───────────────────────┘
-        /Library/Application Support/ChargeCap/  (root:admin, 775)
+┌────────────────────────┐      XPC (ações fixas)      ┌──────────────────────────┐
+│ MacCare.app            │ ──────────────────────────▶ │ maccare-helper (root)    │
+│ janela + barra de menus│                             │ launchd, ciclo de 5 s    │
+│ roda como usuário      │ ── settings.json ─────────▶ │ bateria: SMC             │
+│                        │ ◀── status.json ─────────── │ sistema: política        │
+└────────────────────────┘                             └──────────────────────────┘
+       /Library/Application Support/MacCare/  (root:admin, 775)
 ```
 
-- **SMC** (System Management Controller) é o chip que controla a carga. Nos MacBooks Intel, a chave `BCLM` define o teto de carga em percentual. A chave `CH0I` faz o Mac ignorar o carregador; ela só é usada na calibração e o serviço desliga sempre que sai. Gravar na SMC exige root, por isso existe o serviço `chargecapd`.
-- O **app** não tem privilégios. Ele grava as escolhas em `settings.json`, lê o estado em `status.json` e dispara as notificações (regra em `AlertEvaluator`).
-- O **serviço** lê a bateria (APIs públicas `IOPowerSources` e `AppleSmartBattery`), decide o teto pela regra em `ChargePolicy` e grava na SMC só quando o valor muda. Se o macOS sobrescrever o valor, o próximo ciclo corrige.
-- O **modo repouso** baixa o teto temporariamente para o ponto de recarga quando a bateria chega ao limite. Assim ela não fica dando recargas de 1–2%.
+- **App** (`Sources/MacCareApp`): SwiftUI, sem privilégios. Faz tudo o que é da pasta do usuário direto (limpeza, Lixeira, desinstalar apps arrastados para Aplicativos, itens de inicialização do usuário, monitor, segurança).
+- **Serviço** (`Sources/MacCareHelper`): roda como root via launchd. Mantém o limite de carga e atende pelo XPC só cinco ações fixas: remover itens de sistema, restaurar da quarentena, rodar uma rotina de manutenção da lista, ligar ou desligar um item de inicialização de `/Library`. Aceita conexões só do app MacCare (conferindo a assinatura) e de usuários administradores. Todo caminho passa pela `PrivilegedPathPolicy` antes de qualquer coisa.
+- **Bateria**: nos Intel, grava o teto de carga na chave `BCLM` da SMC. Nos Apple Silicon (beta), liga e desliga a carga pelas chaves `CHTE` ou `CH0B`/`CH0C`, com 2 pontos de folga para não ficar alternando.
+- **Núcleo** (`Sources/MacCareCore` e `Sources/ChargeCapCore`): regras de limpeza, política de caminhos, desinstalador, inicialização, manutenção, segurança, monitor, histórico e regras de carga. Não dependem do sistema e são cobertos por testes.
 
 ### Estrutura
 
 ```
 Sources/
-  ChargeCapCore/     regras (ChargePolicy, calibração, AlertEvaluator), modelos e JSON — sem dependência do sistema
-  CSMC/              acesso à SMC em C via IOKit
-  ChargeCapDaemon/   serviço root: loop de controle, leitura da bateria, cliente SMC
-  ChargeCapApp/      app SwiftUI de barra de menus
-Tests/ChargeCapCoreTests/  testes da regra de carga, da calibração, dos avisos e dos arquivos
-Support/             Info.plist, plist do launchd e ícone do app (AppIcon.svg + iconset)
-scripts/             build, instalação e remoção do serviço
+  MacCareApp/       app SwiftUI (uma pasta por tela + Services e Shared)
+  MacCareHelper/    serviço root: bateria, XPC, quarentena
+  MacCareCore/      regras do app, testáveis
+  ChargeCapCore/    regras da bateria (o antigo ChargeCap), testáveis
+  CSMC/             acesso à SMC em C via IOKit
+Tests/              testes das regras
+Support/            Info.plist, plist do launchd, ícone
+scripts/            build, instalação e remoção do serviço
+docs/               checklist de testes manuais
 ```
 
 ### Arquivos instalados
 
 | Caminho | O que é |
 | --- | --- |
-| `/Library/PrivilegedHelperTools/chargecapd` | Serviço |
-| `/Library/LaunchDaemons/com.luciocw.chargecap.daemon.plist` | Inicia o serviço com o Mac |
-| `/Library/Application Support/ChargeCap/` | `settings.json` e `status.json` |
-| `/var/log/chargecapd.log` | Log do serviço |
+| `/Library/PrivilegedHelperTools/maccare-helper` | Serviço |
+| `/Library/LaunchDaemons/com.luciocw.maccare.helper.plist` | Inicia o serviço com o Mac |
+| `/Library/Application Support/MacCare/` | Configurações e status da bateria, quarentena e itens desativados |
+| `~/Library/Application Support/MacCare/` | Histórico e itens de inicialização do usuário desativados |
+| `/var/log/maccare-helper.log` | Log do serviço |
 
 ### Desenvolvimento
 
 ```bash
 swift build      # compila tudo
-swift test       # roda os testes da regra de carga
+swift test       # roda os testes das regras
+tail -f /var/log/maccare-helper.log   # ver o serviço trabalhando
 ```
 
-Para ver o serviço trabalhando:
-
-```bash
-tail -f /var/log/chargecapd.log
-cat "/Library/Application Support/ChargeCap/status.json"
-```
+Antes de juntar uma mudança na `main`, rode o [checklist de testes manuais](docs/CHECKLIST-TESTES.md) nos dois Macs.
 
 ## Limitações conhecidas
 
-- Com o Mac **desligado ou em repouso**, quem manda é a SMC. O teto gravado normalmente continua valendo, mas não há garantia.
-- Assim como o macOS, o Mac pode de vez em quando carregar até 100% para recalibrar a leitura da bateria.
-- O app é assinado só localmente (ad-hoc). Para distribuir para outras pessoas seria preciso uma conta de desenvolvedor Apple e notarização.
+- **Assinatura local (ad-hoc):** abre com o aviso do macOS até existir uma conta Apple Developer (veja Distribuição).
+- **Bateria em Apple Silicon** ainda não foi testada num MacBook de verdade. Com o Mac desligado ou em repouso, quem manda é o próprio macOS.
+- A limpeza automática semanal só roda com o app aberto (ele fica na barra de menus).
+- Widgets e ações no app Atalhos precisam de um projeto do Xcode e ficaram para uma próxima etapa.
 
 ## Aviso
 
-O ChargeCap grava diretamente no controlador de energia do Mac. É o mesmo mecanismo usado por apps conhecidos como o AlDente, mas use por sua conta e risco.
+O MacCare grava no controlador de energia do Mac e remove arquivos que você aprovar. Os mesmos mecanismos são usados por apps conhecidos como o AlDente e o CleanMyMac, mas use por sua conta e risco.

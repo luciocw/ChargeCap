@@ -9,7 +9,12 @@ struct ContentView: View {
             Sidebar()
             Divider().opacity(0)
             ScrollView {
-                detail
+                VStack(alignment: .leading, spacing: 16) {
+                    if state.helperNeedsUpdate {
+                        HelperUpdateBanner()
+                    }
+                    detail
+                }
                     .padding(.horizontal, 32)
                     .padding(.vertical, 28)
                     .frame(maxWidth: 1000, alignment: .topLeading)
@@ -108,5 +113,27 @@ private struct SidebarButton: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+}
+
+/// Aparece quando o app foi atualizado e o serviço instalado ficou para trás.
+private struct HelperUpdateBanner: View {
+    @EnvironmentObject private var state: AppState
+    @EnvironmentObject private var battery: BatteryModel
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Image(systemName: "arrow.triangle.2.circlepath").font(.system(size: 18, weight: .bold))
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Atualize o serviço do MacCare").font(.system(size: 14, weight: .bold))
+                Text("O app foi atualizado. O macOS vai pedir sua senha uma vez.").font(.system(size: 12))
+            }
+            Spacer()
+            Button(battery.isWorking ? "Atualizando…" : "Atualizar") { state.updateHelper() }
+                .buttonStyle(SecondaryButtonStyle())
+                .disabled(battery.isWorking)
+        }
+        .padding(14)
+        .background(Theme.sunTint, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 }
