@@ -6,6 +6,8 @@ Cuida do seu Mac: libera espaço, remove apps por completo, mostra como o Mac es
 
 > **Brizza Care for Mac.** Nasceu do **ChargeCap**, o limitador de carga da bateria, que agora é o módulo **Bateria** do app. Em dezembro de 2026 se chamou MacCare por alguns dias.
 
+> **Quer testar?** Veja o [guia rápido para testadores](TESTAR.md).
+
 ## O que ele faz
 
 | Tela | O que resolve |
