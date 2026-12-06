@@ -180,3 +180,19 @@ struct DetailsDisclosure<Content: View>: View {
         }
     }
 }
+
+/// O ícone do app (o mesmo do Dock e do Finder). O desenho tem margem em volta, como todo
+/// ícone do macOS; a escala compensa para ficar do tamanho pedido.
+struct AppLogo: View {
+    var size: CGFloat = 34
+
+    var body: some View {
+        Image(nsImage: NSApp.applicationIconImage)
+            .resizable()
+            .interpolation(.high)
+            .scaledToFit()
+            .frame(width: size * 1.24, height: size * 1.24)
+            .frame(width: size, height: size)
+            .accessibilityHidden(true)
+    }
+}
