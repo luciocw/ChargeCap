@@ -1,0 +1,16 @@
+name: Ideia ou sugestão
+description: Algo que deixaria o Brizza Care melhor ou mais fácil
+title: "[Ideia] "
+labels: ["ideia"]
+body:
+  - type: textarea
+    id: ideia
+    attributes:
+      label: Qual é a ideia?
+      description: O que você gostaria que o app fizesse, ou o que ficou confuso.
+    validations:
+      required: true
+  - type: textarea
+    id: por-que
+    attributes:
+      label: Por que ajudaria?
