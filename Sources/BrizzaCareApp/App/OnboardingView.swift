@@ -55,7 +55,7 @@ struct OnboardingView: View {
 
     private var welcome: some View {
         VStack(alignment: .leading, spacing: 14) {
-            IconTile(systemName: "heart.fill", size: 56)
+            AppLogo(size: 64)
             Text("Boas-vindas ao Brizza Care")
                 .font(.system(size: 26, weight: .heavy))
             Text("Ele mantém seu Mac limpo, rápido e com a bateria saudável. Na maior parte do tempo, basta tocar em Escanear e depois em Resolver.")

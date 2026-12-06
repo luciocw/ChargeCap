@@ -52,7 +52,7 @@ private struct Sidebar: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 3) {
             HStack(spacing: 10) {
-                IconTile(systemName: "heart.fill", size: 34)
+                AppLogo(size: 34)
                 Text("Brizza Care")
                     .font(.system(size: 17, weight: .heavy))
                     .foregroundStyle(Theme.inkFixed)

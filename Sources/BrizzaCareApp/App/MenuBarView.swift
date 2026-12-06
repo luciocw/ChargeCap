@@ -31,8 +31,7 @@ private struct MenuBarContent: View {
         let snapshot = monitor.snapshot
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                IconTile(systemName: "heart.fill", color: Theme.inkFixed, size: 26)
-                    .background(Theme.aqua, in: RoundedRectangle(cornerRadius: 8))
+                AppLogo(size: 26)
                 Text("Brizza Care").font(.system(size: 14, weight: .heavy)).foregroundStyle(.white)
                 Spacer()
                 Text(statusText)
