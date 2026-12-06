@@ -10,7 +10,7 @@ struct BatteryPanel: View {
         VStack(alignment: .leading, spacing: 0) {
             switch model.serviceState {
             case .notInstalled:
-                OnboardingView()
+                BatteryActivationView()
             case .starting, .running, .notResponding:
                 MainView()
             }
@@ -28,7 +28,7 @@ struct BatteryPanel: View {
 
 // MARK: - Primeira vez
 
-private struct OnboardingView: View {
+private struct BatteryActivationView: View {
     @EnvironmentObject private var model: BatteryModel
 
     var body: some View {
