@@ -112,13 +112,30 @@ public enum SecurityParsers {
     }
 
     /// `tmutil latestbackup` → ".../2026-12-01-103000" ou vazio/erro.
-    public static func timeMachine(latestBackupOutput output: String?, now: Date, calendar: Calendar = Calendar(identifier: .gregorian)) -> SecurityCheck {
+    /// `tmutil destinationinfo` → "No destinations configured." quando não há disco de backup.
+    /// Sem data e com destino configurado, o mais provável é falta de permissão: o estado fica
+    /// "desconhecido", para não acusar falta de backup de quem tem backup.
+    public static func timeMachine(
+        latestBackupOutput output: String?,
+        destinationOutput: String? = nil,
+        now: Date,
+        calendar: Calendar = Calendar(identifier: .gregorian)
+    ) -> SecurityCheck {
         guard let date = backupDate(from: output, calendar: calendar) else {
+            if destinationOutput?.lowercased().contains("no destinations configured") == true {
+                return SecurityCheck(
+                    kind: .timeMachine,
+                    state: .attention,
+                    title: "Time Machine não configurado",
+                    detail: "Configure o Time Machine com um disco externo para não perder seus arquivos.",
+                    settingsURL: timeMachineSettings
+                )
+            }
             return SecurityCheck(
                 kind: .timeMachine,
-                state: .attention,
-                title: "Sem backup recente encontrado",
-                detail: "Configure o Time Machine com um disco externo para não perder seus arquivos.",
+                state: .unknown,
+                title: "Não foi possível conferir o backup",
+                detail: "Libere o Acesso Total ao Disco para o MacCare conferir a data do último backup.",
                 settingsURL: timeMachineSettings
             )
         }

@@ -44,7 +44,7 @@ public struct CleanupScanner: Sendable {
         protectedNames: Set<String> = [],
         now: Date = Date()
     ) -> [CleanupGroup] {
-        let protected = Set(protectedNames.map { $0.lowercased() })
+        let protected = Set(protectedNames.map { $0.lowercased() }.filter { !$0.isEmpty })
         return rules.map { rule in
             let items = rule.roots.flatMap { root in
                 scan(rule: rule, root: root.resolve(home: home), protected: protected, now: now)
@@ -59,12 +59,38 @@ public struct CleanupScanner: Sendable {
             let lowered = entry.name.lowercased()
             guard
                 !rule.excludes(name: entry.name),
-                !protected.contains(lowered),
+                !Self.isProtected(lowered, by: protected),
                 entry.size > 0,
                 rule.minimumAgeDays == 0 || entry.modifiedAt <= oldest
             else { return nil }
             return CleanupItem(url: entry.url, size: entry.size, ruleID: rule.id)
         }
+    }
+}
+
+extension CleanupScanner {
+    /// Item pertence a um app aberto? Nome igual ou começando por "nome." (ex.: "com.google.Chrome.helper").
+    static func isProtected(_ lowercasedName: String, by protected: Set<String>) -> Bool {
+        if protected.contains(lowercasedName) { return true }
+        return protected.contains { lowercasedName.hasPrefix($0 + ".") }
+    }
+
+    /// Nomes a proteger para os apps abertos agora: bundle ID, nome do app e a empresa
+    /// (segunda parte do bundle ID), que muitos apps usam como pasta ("Google", "Microsoft").
+    public static func protectedNames(runningBundleIDs: [String], runningAppNames: [String]) -> Set<String> {
+        var names = Set<String>()
+        for bundleID in runningBundleIDs {
+            let lowered = bundleID.lowercased()
+            names.insert(lowered)
+            let parts = lowered.split(separator: ".")
+            if parts.count >= 3, parts[1] != "apple", parts[1].count >= 3 {
+                names.insert(String(parts[1]))
+            }
+        }
+        for name in runningAppNames where name.count >= 3 {
+            names.insert(name.lowercased())
+        }
+        return names
     }
 }
 

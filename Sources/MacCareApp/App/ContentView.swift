@@ -125,11 +125,15 @@ private struct HelperUpdateBanner: View {
         HStack(spacing: 12) {
             Image(systemName: "arrow.triangle.2.circlepath").font(.system(size: 18, weight: .bold))
             VStack(alignment: .leading, spacing: 2) {
-                Text("Atualize o serviço do MacCare").font(.system(size: 14, weight: .bold))
-                Text("O app foi atualizado. O macOS vai pedir sua senha uma vez.").font(.system(size: 12))
+                Text(state.helperNotResponding ? "O serviço do MacCare não respondeu" : "Atualize o serviço do MacCare")
+                    .font(.system(size: 14, weight: .bold))
+                Text(state.helperNotResponding
+                     ? "Reative para voltar a limpar pastas do sistema e proteger a bateria. O macOS vai pedir sua senha."
+                     : "O app foi atualizado. O macOS vai pedir sua senha uma vez.")
+                    .font(.system(size: 12))
             }
             Spacer()
-            Button(battery.isWorking ? "Atualizando…" : "Atualizar") { state.updateHelper() }
+            Button(battery.isWorking ? "Atualizando…" : (state.helperNotResponding ? "Reativar" : "Atualizar")) { state.updateHelper() }
                 .buttonStyle(SecondaryButtonStyle())
                 .disabled(battery.isWorking)
         }

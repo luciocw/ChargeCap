@@ -27,7 +27,7 @@ private struct DiskMapContent: View {
                     Label("Voltar", systemImage: "chevron.left")
                 }
                 .buttonStyle(SecondaryButtonStyle())
-                .disabled(model.current.standardizedFileURL == model.home.standardizedFileURL)
+                .disabled(model.current.standardizedFileURL.path == model.home.standardizedFileURL.path)
                 Text(model.current.path.replacingOccurrences(of: model.home.path, with: "~"))
                     .font(.system(size: 13, weight: .semibold, design: .monospaced))
                     .lineLimit(1)

@@ -52,6 +52,26 @@ final class CleanupScannerTests: XCTestCase {
         XCTAssertEqual(groups[0].items.map(\.url.lastPathComponent), ["com.figma.Desktop"])
     }
 
+    func testProtectsRunningAppsByVendorAndPrefix() {
+        let names = CleanupScanner.protectedNames(
+            runningBundleIDs: ["com.google.Chrome", "com.apple.Safari"],
+            runningAppNames: ["Google Chrome", "Safari"]
+        )
+        XCTAssertTrue(names.contains("google"))
+        XCTAssertFalse(names.contains("apple"), "a pasta de caches da Apple não fica toda protegida")
+        let fileSystem = FakeFileSystem(tree: [
+            "/Users/teste/Library/Caches": [
+                entry("/Users/teste/Library/Caches/Google", size: 100),
+                entry("/Users/teste/Library/Caches/com.google.Chrome.helper", size: 100),
+                entry("/Users/teste/Library/Caches/com.apple.Safari", size: 100),
+                entry("/Users/teste/Library/Caches/com.apple.Music", size: 100)
+            ]
+        ])
+        let groups = CleanupScanner(fileSystem: fileSystem, home: home)
+            .scan(rules: [CleanupCatalog.rule(id: "user-caches")!], protectedNames: names, now: now)
+        XCTAssertEqual(groups[0].items.map(\.url.lastPathComponent), ["com.apple.Music"])
+    }
+
     func testRespectsMinimumAge() {
         let fileSystem = FakeFileSystem(tree: [
             "/Users/teste/Downloads": [
@@ -134,5 +154,17 @@ final class DuplicateFinderTests: XCTestCase {
         XCTAssertEqual(groups.count, 1)
         XCTAssertEqual(groups[0].map(\.name), ["a.mov", "a copia.mov"], "o mais antigo primeiro")
         XCTAssertEqual(FileFinders.reclaimableSize(groups), 5_000_000)
+    }
+
+    func testQuickPassAvoidsReadingDifferentFiles() {
+        let files = [file("x.iso", size: 9_000_000, age: 1), file("y.iso", size: 9_000_000, age: 2)]
+        var fullReads = 0
+        let groups = FileFinders.duplicateGroups(
+            files,
+            quickFingerprint: { $0.lastPathComponent },
+            fingerprint: { _ in fullReads += 1; return "igual" }
+        )
+        XCTAssertTrue(groups.isEmpty)
+        XCTAssertEqual(fullReads, 0, "começos diferentes: não lê o arquivo inteiro")
     }
 }

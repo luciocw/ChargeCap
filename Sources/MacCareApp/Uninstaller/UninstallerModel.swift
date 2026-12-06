@@ -35,11 +35,29 @@ final class UninstallerModel: ObservableObject {
         return visible.filter { $0.name.localizedCaseInsensitiveContains(searchText) }
     }
 
+    /// Lista os apps na hora e mede o tamanho de cada um em seguida (apps grandes demoram).
     func load() async {
         guard !isLoading else { return }
         isLoading = true
-        apps = await Task.detached(priority: .userInitiated) { Self.findApps() }.value
+        let listed = await Task.detached(priority: .userInitiated) { Self.findApps() }.value
+        apps = listed
         isLoading = false
+        let sized = await Task.detached(priority: .utility) {
+            listed.map { app in
+                InstalledApp(
+                    url: app.url,
+                    name: app.name,
+                    bundleIdentifier: app.bundleIdentifier,
+                    size: LocalFileSystem.directorySize(app.url),
+                    isAppleApp: app.isAppleApp
+                )
+            }
+        }.value
+        let removed = Set(listed.map(\.url)).subtracting(apps.map(\.url))
+        apps = sized.filter { !removed.contains($0.url) }
+        if let selected = selectedApp, let updated = apps.first(where: { $0.url == selected.url }) {
+            selectedApp = updated
+        }
     }
 
     func select(_ app: InstalledApp) async {
@@ -149,7 +167,7 @@ final class UninstallerModel: ObservableObject {
             url: url,
             name: name,
             bundleIdentifier: bundleID,
-            size: LocalFileSystem.directorySize(url),
+            size: 0,
             isAppleApp: isApple
         )
     }

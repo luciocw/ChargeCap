@@ -118,7 +118,7 @@ final class HelperService: NSObject, MacCareHelperProtocol {
             // `path` é o arquivo guardado em Desativados: "<pasta>__<nome>.plist".
             let url = URL(fileURLWithPath: path)
             guard
-                url.deletingLastPathComponent().standardizedFileURL == AppIdentity.disabledSystemLaunchItems.standardizedFileURL,
+                url.deletingLastPathComponent().standardizedFileURL.path == AppIdentity.disabledSystemLaunchItems.standardizedFileURL.path,
                 let original = DisabledLaunchItemName.originalPath(forStoredName: url.lastPathComponent),
                 case .allowed = PrivilegedPathPolicy.validateLaunchItem(original)
             else {

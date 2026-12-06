@@ -50,8 +50,14 @@ final class SecurityParsersTests: XCTestCase {
         XCTAssertEqual(recent.state, .ok)
         let old = SecurityParsers.timeMachine(latestBackupOutput: "2026-11-01-090000.backup", now: now, calendar: calendar)
         XCTAssertEqual(old.state, .attention)
-        XCTAssertEqual(SecurityParsers.timeMachine(latestBackupOutput: nil, now: now).state, .attention)
-        XCTAssertEqual(SecurityParsers.timeMachine(latestBackupOutput: "lixo", now: now).state, .attention)
+        // Sem data por falta de permissão: não acusa falta de backup.
+        XCTAssertEqual(SecurityParsers.timeMachine(latestBackupOutput: nil, now: now).state, .unknown)
+        XCTAssertEqual(SecurityParsers.timeMachine(latestBackupOutput: "lixo", destinationOutput: "Name: Backup", now: now).state, .unknown)
+        // Sem disco configurado: aí sim é aviso.
+        XCTAssertEqual(
+            SecurityParsers.timeMachine(latestBackupOutput: nil, destinationOutput: "tmutil: No destinations configured.", now: now).state,
+            .attention
+        )
     }
 }
 

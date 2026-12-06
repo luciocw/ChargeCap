@@ -24,7 +24,7 @@ final class DiskMapModel: ObservableObject {
     }
 
     func goUp() async {
-        guard current.standardizedFileURL != home.standardizedFileURL else { return }
+        guard current.standardizedFileURL.path != home.standardizedFileURL.path else { return }
         await open(current.deletingLastPathComponent())
     }
 }
