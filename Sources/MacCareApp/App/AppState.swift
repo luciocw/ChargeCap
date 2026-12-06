@@ -114,6 +114,10 @@ final class AppState: ObservableObject {
     func finishOnboarding() {
         UserDefaults.standard.set(true, forKey: Self.onboardingKey)
         showsOnboarding = false
+        // Quem usa só pela barra de menus quer o app sempre pronto depois de ligar o Mac.
+        if !AppPresence.showsInDock, !battery.launchesAtLogin {
+            battery.setLaunchesAtLogin(true)
+        }
     }
 
     /// Texto curto do Mac para o rodapé da barra lateral.
