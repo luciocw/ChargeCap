@@ -342,14 +342,9 @@ private struct MoreOptionsView: View {
 
             OptimizedChargingTip()
 
-            Button(role: .destructive) {
-                model.uninstallService()
-            } label: {
-                Text("Remover a proteção do Mac")
-            }
-            .buttonStyle(.borderless)
-            .disabled(model.isWorking)
-            .help("Desinstala o serviço e volta o Mac a carregar até 100%.")
+            Text("Para remover o serviço do Brizza Care, use Ajustes.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
         }
         .toggleStyle(.switch)
         .controlSize(.small)

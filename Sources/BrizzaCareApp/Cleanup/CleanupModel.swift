@@ -39,8 +39,23 @@ final class CleanupModel: ObservableObject {
         CleanupSelection.safeDefaults(for: groups).totalSize(in: groups)
     }
 
+    /// Scan em andamento. Quem pedir outro enquanto isso espera este terminar
+    /// (ex.: Scan inteligente e tela Limpeza abertos ao mesmo tempo).
+    private var scanTask: Task<Void, Never>?
+
     func scan() async {
-        guard phase != .scanning, phase != .cleaning else { return }
+        if let scanTask {
+            await scanTask.value
+            return
+        }
+        guard phase != .cleaning else { return }
+        let task = Task { await performScan() }
+        scanTask = task
+        await task.value
+        scanTask = nil
+    }
+
+    private func performScan() async {
         phase = .scanning
         // Caches de apps abertos ficam de fora: apagar com o app rodando pode atrapalhar o app.
         let apps = NSWorkspace.shared.runningApplications

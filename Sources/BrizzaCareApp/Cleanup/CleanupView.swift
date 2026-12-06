@@ -290,15 +290,21 @@ struct ResultBanner: View {
     let failed: Int
     var onRescan: () -> Void
 
+    private var detail: String {
+        guard failed > 0 else { return "Dá para desfazer pelo Histórico." }
+        if !HelperClient.isInstalled {
+            return "\(failed) itens ficam em pastas do sistema: ative o serviço do Brizza Care em Ajustes para limpar também."
+        }
+        return "\(failed) itens não puderam sair (podem estar em uso). Dá para desfazer pelo Histórico."
+    }
+
     var body: some View {
         HStack(spacing: 12) {
             Image(systemName: "checkmark.circle.fill").font(.system(size: 22)).foregroundStyle(Theme.good)
             VStack(alignment: .leading, spacing: 2) {
                 Text(freed > 0 ? "\(Formatting.bytes(freed)) liberados" : "Pronto")
                     .font(.system(size: 15, weight: .bold))
-                Text(failed > 0
-                     ? "\(failed) itens não puderam sair (podem estar em uso). Dá para desfazer pelo Histórico."
-                     : "Dá para desfazer pelo Histórico.")
+                Text(detail)
                     .font(.system(size: 12))
                     .foregroundStyle(Theme.secondaryText)
             }

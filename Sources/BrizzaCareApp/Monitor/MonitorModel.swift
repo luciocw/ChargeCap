@@ -87,8 +87,11 @@ final class MonitorModel: ObservableObject {
         if let network = reading.3 {
             if let previous = previousNetwork {
                 let seconds = max(0.5, now.timeIntervalSince(previous.date))
-                next.networkDownPerSecond = Double(network.0 &- previous.received) / seconds
-                next.networkUpPerSecond = Double(network.1 &- previous.sent) / seconds
+                // Se uma interface some (VPN, cabo), o total diminui: aí a leitura vira zero.
+                let received = network.0 >= previous.received ? network.0 - previous.received : 0
+                let sent = network.1 >= previous.sent ? network.1 - previous.sent : 0
+                next.networkDownPerSecond = Double(received) / seconds
+                next.networkUpPerSecond = Double(sent) / seconds
             }
             previousNetwork = (network.0, network.1, now)
         }
