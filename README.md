@@ -18,7 +18,7 @@ Cuida do seu Mac: libera espaço, remove apps por completo, mostra como o Mac es
 | **Segurança** | Confere FileVault, firewall, Gatekeeper, proteção do sistema (SIP), antivírus do macOS (XProtect) e o último backup do Time Machine. |
 | **Bateria** | Limite de carga (80%, 90% ou personalizado), carga única até 100%, modo repouso, calibração guiada e saúde da bateria. Só aparece em Macs com bateria. |
 | **Histórico** | Tudo o que o app fez, com **Desfazer**. |
-| **Barra de menus** | Monitor resumido, controles da bateria e o botão **Liberar espaço agora**. |
+| **Barra de menus** | Onde o app mora, em segundo plano: monitor resumido, controles da bateria, **Liberar espaço agora**, Ajustes e o atalho para a janela completa. |
 | **Cuidado automático** | Limpeza semanal só com itens seguros e um resumo semanal por notificação (em Ajustes, opcionais). |
 
 ### Como o app protege você
@@ -96,7 +96,9 @@ Depois disso:
 
 - **Uso do dia a dia:** abra o MacCare, toque em **Escanear** e depois em **Resolver**.
 - **Sem abrir a janela:** clique no ícone do MacCare na barra de menus (no alto da tela) e toque em **Liberar espaço agora**.
-- Fechar a janela não fecha o app: ele continua na barra de menus. Para sair, use **Sair** na barra de menus.
+- O MacCare mora na **barra de menus** e trabalha em segundo plano, sem ícone no Dock. A janela completa abre em **Abrir o MacCare** na barra de menus; fechar a janela não fecha o app. Para sair, use **Sair** na barra de menus.
+- Prefere o ícone no Dock? Ligue em **Ajustes › Mostrar o MacCare no Dock**.
+- Ao terminar as boas-vindas, o MacCare passa a abrir sozinho quando o Mac liga (dá para desligar em **Ajustes**).
 
 ### Vindo do ChargeCap 1.0?
 

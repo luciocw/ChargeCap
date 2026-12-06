@@ -10,7 +10,7 @@ struct MenuBarView: View {
 
     var body: some View {
         MenuBarContent(monitor: state.monitor, cleanup: state.cleanup) {
-            NSApp.activate(ignoringOtherApps: true)
+            AppPresence.bringToFront()
             openWindow(id: "main")
         }
         .onAppear { state.monitor.start() }
@@ -80,6 +80,10 @@ private struct MenuBarContent: View {
             HStack {
                 Button("Abrir o MacCare", action: openApp).buttonStyle(LinkButtonStyle())
                 Spacer()
+                Button("Ajustes") { AppPresence.openSettings() }
+                    .buttonStyle(.plain)
+                    .font(.system(size: 12))
+                    .foregroundStyle(Theme.secondaryText)
                 Button("Sair") { NSApp.terminate(nil) }
                     .buttonStyle(.plain)
                     .font(.system(size: 12))

@@ -22,6 +22,9 @@
     <string>pt-BR</string>
     <key>LSMinimumSystemVersion</key>
     <string>13.0</string>
+    <!-- Começa sem ícone no Dock (só barra de menus). Ajustes > "Mostrar no Dock" muda isso. -->
+    <key>LSUIElement</key>
+    <true/>
     <key>LSApplicationCategoryType</key>
     <string>public.app-category.utilities</string>
     <key>NSHumanReadableCopyright</key>

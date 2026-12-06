@@ -21,6 +21,7 @@ private struct SettingsContent: View {
     @ObservedObject var scheduled: ScheduledCare
     @Binding var showsDetails: Bool
     @Binding var confirmingRemoval: Bool
+    @State private var showsInDock = AppPresence.showsInDock
 
     var body: some View {
         Form {
@@ -29,6 +30,16 @@ private struct SettingsContent: View {
                     get: { battery.launchesAtLogin },
                     set: { battery.setLaunchesAtLogin($0) }
                 ))
+                Toggle("Mostrar o MacCare no Dock", isOn: Binding(
+                    get: { showsInDock },
+                    set: {
+                        showsInDock = $0
+                        AppPresence.setShowsInDock($0)
+                    }
+                ))
+                Text("Desligado, o MacCare fica só na barra de menus e trabalha em segundo plano. A janela completa abre por lá.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
                 Toggle("Sempre mostrar detalhes técnicos", isOn: $showsDetails)
                 Text("Mostra caminhos de arquivos e números técnicos já abertos em todas as telas.")
                     .font(.footnote)

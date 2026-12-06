@@ -36,6 +36,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     let state = AppState()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        AppPresence.apply()
+        // Na primeira vez a janela fica aberta para as boas-vindas.
+        if !state.showsOnboarding {
+            AppPresence.closeLaunchWindowIfNeeded()
+        }
         state.start()
     }
 
