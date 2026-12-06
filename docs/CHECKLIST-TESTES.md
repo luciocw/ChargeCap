@@ -41,6 +41,6 @@ Marque cada item com ✅ (funcionou), ❌ (não funcionou) ou — (não se aplic
 ## Onde olhar quando algo der errado
 
 ```bash
-tail -f /var/log/maccare-helper.log     # serviço (root)
-log stream --predicate 'subsystem == "com.luciocw.maccare"'   # app
+tail -f /var/log/brizza-helper.log     # serviço (root)
+log stream --predicate 'subsystem == "com.luciocw.brizzacare"'   # app
 ```
