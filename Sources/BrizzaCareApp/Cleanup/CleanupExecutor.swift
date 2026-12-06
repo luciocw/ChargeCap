@@ -22,14 +22,19 @@ enum CleanupExecutor {
         // Tenta como usuário o que é da pasta pessoal e o que vai para a Lixeira (ex.: apps
         // arrastados para Aplicativos). Itens do sistema a apagar de vez vão direto ao serviço,
         // para não ficarem pela metade por falta de permissão.
-        let direct = requests.filter { $0.url.path.hasPrefix(home) || $0.removal == .trash }
-        let viaHelper = requests.filter { !$0.url.path.hasPrefix(home) && $0.removal == .delete }
+        // Sem o serviço instalado, tenta tudo como usuário (vale para apps arrastados para Aplicativos).
+        let helperAvailable = HelperClient.isInstalled
+        let goesToHelper: (Request) -> Bool = { request in
+            helperAvailable && !request.url.path.hasPrefix(home) && request.removal == .delete
+        }
+        let direct = requests.filter { !goesToHelper($0) }
+        let viaHelper = requests.filter(goesToHelper)
 
         var outcome = await Task.detached(priority: .userInitiated) {
             removeUserItems(direct)
         }.value
         let failedSet = Set(outcome.failed)
-        let retry = direct.filter { failedSet.contains($0.url) && !$0.url.path.hasPrefix(home) }
+        let retry = direct.filter { helperAvailable && failedSet.contains($0.url) && !$0.url.path.hasPrefix(home) }
         outcome.failed.removeAll { url in retry.contains { $0.url == url } }
         let systemRequests = viaHelper + retry
 
