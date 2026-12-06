@@ -61,7 +61,8 @@ public enum FileFinders {
     public static func walk(home: URL, shouldStop: () -> Bool = { false }) -> [FileEntry] {
         let keys: [URLResourceKey] = [
             .isDirectoryKey, .isSymbolicLinkKey, .totalFileAllocatedSizeKey, .fileAllocatedSizeKey,
-            .contentModificationDateKey, .isPackageKey
+            .contentModificationDateKey, .isPackageKey, .isUbiquitousItemKey,
+            .ubiquitousItemDownloadingStatusKey
         ]
         guard let enumerator = FileManager.default.enumerator(
             at: home,
@@ -80,6 +81,8 @@ public enum FileFinders {
                 continue
             }
             if name.hasPrefix(".") { continue }
+            // Arquivo do iCloud que não está baixado: ler (para comparar) faria o Mac baixá-lo.
+            if !isDownloadedLocally(values) { continue }
             let size = values.isPackage == true
                 ? LocalFileSystem.directorySize(url)
                 : Int64(values.totalFileAllocatedSize ?? values.fileAllocatedSize ?? 0)
@@ -91,6 +94,14 @@ public enum FileFinders {
             ))
         }
         return files
+    }
+}
+
+extension FileFinders {
+    /// Falso só para itens do iCloud que estão apenas na nuvem.
+    static func isDownloadedLocally(_ values: URLResourceValues) -> Bool {
+        guard values.isUbiquitousItem == true else { return true }
+        return values.ubiquitousItemDownloadingStatus == .current
     }
 }
 

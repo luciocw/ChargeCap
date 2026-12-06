@@ -156,6 +156,8 @@ struct ControlLoop {
     }
 
     static func detectKind(smc: SMCClient) -> ChargeControlKind {
+        // Sem bateria (Mac mini, iMac): nunca grava nada nas chaves de carga.
+        guard (try? BatteryReader.read()) != nil else { return .unsupported }
         if (try? smc.readChargeLimit()) != nil { return .intelChargeLimit }
         if smc.hasKey(SMCClient.inhibitChargeKey) || SMCClient.inhibitChargeLegacyKeys.allSatisfy(smc.hasKey) {
             return .appleSiliconInhibit

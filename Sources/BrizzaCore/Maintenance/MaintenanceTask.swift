@@ -58,8 +58,8 @@ public enum MaintenanceTask: String, CaseIterable, Codable, Identifiable, Sendab
     /// Precisa do serviço com privilégios.
     public var needsPrivileges: Bool {
         switch self {
-        case .flushDNS, .reindexSpotlight, .thinTimeMachineSnapshots, .freeMemory: return true
-        case .rebuildLaunchServices, .resetQuickLook, .verifyDisk: return false
+        case .flushDNS, .reindexSpotlight, .thinTimeMachineSnapshots, .freeMemory, .verifyDisk: return true
+        case .rebuildLaunchServices, .resetQuickLook: return false
         }
     }
 
