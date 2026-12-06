@@ -3,13 +3,13 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleExecutable</key>
-    <string>MacCare</string>
+    <string>BrizzaCare</string>
     <key>CFBundleIdentifier</key>
-    <string>com.luciocw.maccare</string>
+    <string>com.luciocw.brizzacare</string>
     <key>CFBundleName</key>
-    <string>MacCare</string>
+    <string>Brizza Care</string>
     <key>CFBundleDisplayName</key>
-    <string>MacCare</string>
+    <string>Brizza Care</string>
     <key>CFBundleIconFile</key>
     <string>AppIcon</string>
     <key>CFBundlePackageType</key>

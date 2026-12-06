@@ -2,13 +2,13 @@
 import PackageDescription
 
 let package = Package(
-    name: "MacCare",
+    name: "BrizzaCare",
     platforms: [
         .macOS(.v13)
     ],
     products: [
-        .executable(name: "MacCare", targets: ["MacCareApp"]),
-        .executable(name: "maccare-helper", targets: ["MacCareHelper"])
+        .executable(name: "BrizzaCare", targets: ["BrizzaCareApp"]),
+        .executable(name: "brizza-helper", targets: ["BrizzaHelper"])
     ],
     targets: [
         // Regras de carga da bateria (o antigo ChargeCap), modelos e arquivos. Não depende do sistema.
@@ -19,8 +19,8 @@ let package = Package(
         // Regras do app: limpeza, desinstalador, inicialização, manutenção, segurança, monitor, histórico.
         // Também não depende do sistema, para ser testado por inteiro.
         .target(
-            name: "MacCareCore",
-            path: "Sources/MacCareCore"
+            name: "BrizzaCore",
+            path: "Sources/BrizzaCore"
         ),
         // Acesso de baixo nível à SMC (controlador de energia e sensores) via IOKit.
         .target(
@@ -32,18 +32,18 @@ let package = Package(
         ),
         // Serviço que roda como root: limite de carga e ações que pedem privilégio.
         .executableTarget(
-            name: "MacCareHelper",
-            dependencies: ["ChargeCapCore", "MacCareCore", "CSMC"],
-            path: "Sources/MacCareHelper",
+            name: "BrizzaHelper",
+            dependencies: ["ChargeCapCore", "BrizzaCore", "CSMC"],
+            path: "Sources/BrizzaHelper",
             linkerSettings: [
                 .linkedFramework("IOKit", .when(platforms: [.macOS]))
             ]
         ),
         // O app (janela + barra de menus), roda como usuário, sem privilégios.
         .executableTarget(
-            name: "MacCareApp",
-            dependencies: ["ChargeCapCore", "MacCareCore", "CSMC"],
-            path: "Sources/MacCareApp",
+            name: "BrizzaCareApp",
+            dependencies: ["ChargeCapCore", "BrizzaCore", "CSMC"],
+            path: "Sources/BrizzaCareApp",
             linkerSettings: [
                 .linkedFramework("IOKit", .when(platforms: [.macOS]))
             ]
@@ -54,9 +54,9 @@ let package = Package(
             path: "Tests/ChargeCapCoreTests"
         ),
         .testTarget(
-            name: "MacCareCoreTests",
-            dependencies: ["MacCareCore"],
-            path: "Tests/MacCareCoreTests"
+            name: "BrizzaCoreTests",
+            dependencies: ["BrizzaCore"],
+            path: "Tests/BrizzaCoreTests"
         )
     ]
 )

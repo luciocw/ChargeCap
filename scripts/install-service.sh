@@ -1,23 +1,26 @@
 #!/bin/bash
-# Instala (ou atualiza) o serviço root do MacCare. Chamado pelo app com a senha de administrador
-# ou manualmente: sudo ./scripts/install-service.sh <caminho/maccare-helper> <caminho/plist>
-# Migra sozinho uma instalação antiga do ChargeCap 1.0.
+# Instala (ou atualiza) o serviço root do Brizza Care. Chamado pelo app com a senha de administrador
+# ou manualmente: sudo ./scripts/install-service.sh <caminho/brizza-helper> <caminho/plist>
+# Migra sozinho instalações antigas: ChargeCap 1.0 e a versão que se chamava MacCare.
 set -euo pipefail
 
-LABEL="com.luciocw.maccare.helper"
-HELPER_DEST="/Library/PrivilegedHelperTools/maccare-helper"
+LABEL="com.luciocw.brizzacare.helper"
+HELPER_DEST="/Library/PrivilegedHelperTools/brizza-helper"
 PLIST_DEST="/Library/LaunchDaemons/$LABEL.plist"
-SHARED_DIR="/Library/Application Support/MacCare"
+SHARED_DIR="/Library/Application Support/BrizzaCare"
 
 LEGACY_LABEL="com.luciocw.chargecap.daemon"
 LEGACY_DIR="/Library/Application Support/ChargeCap"
+
+MACCARE_LABEL="com.luciocw.maccare.helper"
+MACCARE_DIR="/Library/Application Support/MacCare"
 
 if [[ $EUID -ne 0 ]]; then
     echo "Este script precisa rodar como root (use sudo)." >&2
     exit 1
 fi
 if [[ $# -ne 2 ]]; then
-    echo "Uso: $0 <maccare-helper> <plist>" >&2
+    echo "Uso: $0 <brizza-helper> <plist>" >&2
     exit 1
 fi
 
@@ -26,6 +29,18 @@ PLIST_SRC="$2"
 
 # Para a versão anterior, se houver.
 launchctl bootout "system/$LABEL" 2>/dev/null || true
+
+# Migração da versão MacCare: leva configurações, quarentena e itens desativados.
+if [[ -f "/Library/LaunchDaemons/$MACCARE_LABEL.plist" || -d "$MACCARE_DIR" ]]; then
+    launchctl bootout "system/$MACCARE_LABEL" 2>/dev/null || true
+    if [[ -d "$MACCARE_DIR" && ! -d "$SHARED_DIR" ]]; then
+        mv "$MACCARE_DIR" "$SHARED_DIR"
+    fi
+    rm -f "/Library/LaunchDaemons/$MACCARE_LABEL.plist" /Library/PrivilegedHelperTools/maccare-helper
+    rm -rf "$MACCARE_DIR"
+    rm -f /var/log/maccare-helper.log
+    echo "Instalação da versão MacCare migrada."
+fi
 
 install -d -m 775 -o root -g admin "$SHARED_DIR"
 
@@ -60,4 +75,4 @@ for attempt in 1 2 3; do
 done
 launchctl enable "system/$LABEL"
 
-echo "Serviço do MacCare instalado."
+echo "Serviço do Brizza Care instalado."
