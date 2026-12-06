@@ -1,13 +1,16 @@
 #!/bin/bash
 # Compila e monta o ChargeCap.app em dist/.
-# Uso: ./scripts/build-app.sh            (compila para o processador deste Mac)
-#      ARCH=x86_64 ./scripts/build-app.sh (força Intel, ex.: compilando num Mac M1/M2)
+# Uso: ./scripts/build-app.sh             (compila para o processador deste Mac)
+#      ARCH=x86_64 ./scripts/build-app.sh  (força Intel, ex.: compilando num Mac M1/M2)
+#      UNIVERSAL=1 ./scripts/build-app.sh  (um app só para Intel e Apple Silicon)
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
 BUILD_ARGS=(-c release)
-if [[ -n "${ARCH:-}" ]]; then
+if [[ -n "${UNIVERSAL:-}" ]]; then
+    BUILD_ARGS+=(--arch arm64 --arch x86_64)
+elif [[ -n "${ARCH:-}" ]]; then
     BUILD_ARGS+=(--triple "${ARCH}-apple-macosx13.0")
 fi
 

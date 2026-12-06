@@ -10,9 +10,19 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
+      - name: Versão do Swift
+        run: swift --version
       - name: Compilar
         run: swift build -c release
       - name: Testar
         run: swift test
-      - name: Montar o app
-        run: ./scripts/build-app.sh
+      - name: Montar o app (Intel + Apple Silicon)
+        run: UNIVERSAL=1 ./scripts/build-app.sh
+      - name: Compactar
+        run: ditto -c -k --keepParent dist/*.app dist/app-teste.zip
+      - name: Guardar o app para teste
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-para-teste
+          path: dist/app-teste.zip
+          retention-days: 14
