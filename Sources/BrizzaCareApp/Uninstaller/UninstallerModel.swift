@@ -84,25 +84,33 @@ final class UninstallerModel: ObservableObject {
         NSRunningApplication.runningApplications(withBundleIdentifier: bundleID).forEach { $0.terminate() }
     }
 
-    func uninstallSelected() async {
+    /// - Parameter permanently: apaga de vez, sem passar pela Lixeira (não dá para desfazer).
+    func uninstallSelected(permanently: Bool = false) async {
         guard let app = selectedApp else { return }
         if isRunning(app) {
             message = "Feche o \(app.name) antes de desinstalar."
             return
         }
         isRemoving = true
-        var requests = [CleanupExecutor.Request(url: app.url, size: app.size, removal: .trash)]
+        let removal: RemovalMethod = permanently ? .delete : .trash
+        var requests = [CleanupExecutor.Request(url: app.url, size: app.size, removal: removal)]
         requests += leftovers.filter { !excludedLeftovers.contains($0.url) }.map {
-            CleanupExecutor.Request(url: $0.url, size: $0.size, removal: .trash)
+            CleanupExecutor.Request(url: $0.url, size: $0.size, removal: removal)
         }
         let outcome = await CleanupExecutor.remove(requests)
         if !outcome.historyItems.isEmpty {
-            history.record(kind: .uninstall, title: "\(app.name) desinstalado", items: outcome.historyItems)
+            history.record(
+                kind: .uninstall,
+                title: permanently ? "\(app.name) apagado de vez" : "\(app.name) desinstalado",
+                items: outcome.historyItems
+            )
         }
         if outcome.failed.contains(app.url) {
             message = "Não foi possível remover o \(app.name). Verifique se o serviço do Brizza Care está ativo."
         } else {
-            message = "\(app.name) foi para a Lixeira com \(Formatting.bytes(outcome.freed)) de arquivos."
+            message = permanently
+                ? "\(app.name) foi apagado de vez. \(Formatting.bytes(outcome.freed)) liberados."
+                : "\(app.name) foi para a Lixeira com \(Formatting.bytes(outcome.freed)) de arquivos."
             apps.removeAll { $0.url == app.url }
             selectedApp = nil
             leftovers = []

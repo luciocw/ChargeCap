@@ -11,7 +11,7 @@ Cuida do seu Mac: libera espaço, remove apps por completo, mostra como o Mac es
 | **Scan inteligente** | Confere limpeza, segurança e saúde de uma vez. O botão **Resolver** aplica só o que é seguro. |
 | **Limpeza** | Arquivos temporários de apps, registros antigos, sobras do Xcode, cache do npm, anexos do Mail, downloads antigos e Lixeira. Também acha **arquivos grandes** e **arquivos repetidos**. |
 | **Mapa do disco** | Mostra, pasta por pasta, o que ocupa espaço na sua pasta pessoal. |
-| **Desinstalador** | Remove o app e as sobras dele (preferências, caches, dados). Acha sobras de apps que você já apagou. |
+| **Desinstalador** | Remove o app e as sobras dele (preferências, caches, dados). Você escolhe: **Mover para a Lixeira** (dá para desfazer) ou **Apagar de vez** (libera o espaço na hora). Acha sobras de apps que você já apagou. |
 | **Monitor** | Processador, memória, disco, rede, temperatura e ventoinha, ao vivo. |
 | **Inicialização** | Liga e desliga o que abre sozinho com o Mac. Desligar não apaga nada. |
 | **Manutenção** | Consertos com um toque: renovar a conexão com sites (DNS), refazer a busca do Spotlight, liberar cópias locais do Time Machine, liberar memória, consertar o menu "Abrir com", renovar miniaturas e verificar o disco. |

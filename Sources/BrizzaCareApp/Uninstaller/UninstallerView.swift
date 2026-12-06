@@ -42,9 +42,11 @@ private struct UninstallerContent: View {
             "Desinstalar \(model.selectedApp?.name ?? "")?",
             isPresented: $confirming
         ) {
-            Button("Mover para a Lixeira", role: .destructive) { Task { await model.uninstallSelected() } }
+            Button("Mover para a Lixeira") { Task { await model.uninstallSelected() } }
+            Button("Apagar de vez", role: .destructive) { Task { await model.uninstallSelected(permanently: true) } }
+            Button("Cancelar", role: .cancel) {}
         } message: {
-            Text("O app e as sobras marcadas vão para a Lixeira (\(Formatting.bytes(model.totalToRemove))).")
+            Text("\(Formatting.bytes(model.totalToRemove)) entre o app e as sobras marcadas.\n\nMover para a Lixeira: dá para desfazer pelo Histórico.\nApagar de vez: libera o espaço na hora, sem volta.")
         }
     }
 
